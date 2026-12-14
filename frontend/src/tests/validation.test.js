@@ -71,4 +71,23 @@ describe('validation unit tests', () => {
     expect(bad.cvv).toBeDefined();
     expect(bad.postcode).toBeDefined();
   });
+
+  test('rejects empty email and past card expiry dates', () => {
+    // Arrange
+    const expiredCard = {
+      cardName: 'Alex Morgan',
+      cardNumber: '4242 4242 4242 4242',
+      expiry: '01/20',
+      cvv: '412',
+      postcode: 'PL4 8AA'
+    };
+
+    // Act
+    const emptyEmailError = validateEmail('   ');
+    const cardErrors = validateCardDetails(expiredCard);
+
+    // Assert
+    expect(emptyEmailError).not.toBe('');
+    expect(cardErrors.expiry).toBeDefined();
+  });
 });
