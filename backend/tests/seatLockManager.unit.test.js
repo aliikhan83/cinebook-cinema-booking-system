@@ -48,4 +48,20 @@ describe('SeatLockManager unit tests', () => {
     // Assert
     expect(state.heldSeats).toEqual({ B2: 'sock-A' });
   });
+
+  test('allows another socket to lock a seat after the holder releases it', () => {
+    // Arrange
+    const manager = new SeatLockManager();
+    manager.joinRoom('scr-3', 'sock-A');
+    manager.joinRoom('scr-3', 'sock-B');
+    manager.lockSeat('scr-3', 'A3', 'sock-A');
+
+    // Act
+    manager.releaseSeat('scr-3', 'A3', 'sock-A');
+    const lockB = manager.lockSeat('scr-3', 'A3', 'sock-B');
+
+    // Assert
+    expect(lockB.ok).toBe(true);
+    expect(lockB.state.heldSeats.A3).toBe('sock-B');
+  });
 });

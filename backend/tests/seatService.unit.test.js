@@ -77,4 +77,18 @@ describe('seatService unit tests', () => {
     // Assert
     expect(ref).toMatch(/^CB-[A-Z0-9]{6}$/);
   });
+
+  test('validateSeatSelection rejects empty seat list and duplicate seat IDs', () => {
+    // Arrange
+    const screening = { rows: 6, seatsPerRow: 8, bookedSeats: [] };
+
+    // Act
+    const emptyResult = validateSeatSelection([], screening);
+    const dupResult = validateSeatSelection(['C2', 'C2'], screening);
+
+    // Assert
+    expect(emptyResult.valid).toBe(false);
+    expect(dupResult.valid).toBe(false);
+    expect(dupResult.reason).toMatch(/duplicate/i);
+  });
 });
